@@ -4,18 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KÖK Zeytin & Zeytinyağı | Edincik'in Doğal Mirası</title>
+  <link rel="icon" type="image/png" href="gorsel/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f4ee;
+      --bg: #f6f2ea;
       --surface: #ffffff;
-      --text: #1f221e;
-      --muted: #666a62;
-      --primary: #2c352d;
-      --accent: #b08d57;
-      --border: #e4ded3;
+      --dark: #1d261e;
+      --dark-soft: #2a352b;
+      --gold: #b08d57;
+      --gold-light: #d6ba8a;
+      --text: #222621;
+      --muted: #666960;
+      --border: #e5dfd3;
     }
 
     * {
@@ -24,403 +27,613 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    h1, h2, h3, .brand {
-      font-family: 'Playfair Display', serif;
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
     }
 
+    /* Üst Duyuru Bandı */
+    .topbar {
+      background: var(--dark);
+      color: #e9e4d8;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    .topbar strong {
+      color: var(--gold-light);
+    }
+
+    /* Navigasyon */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 244, 238, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(246, 242, 234, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-container {
-      max-width: 1200px;
+    .nav-wrap {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
     }
 
-    .brand {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--primary);
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
+      color: var(--dark);
     }
 
-    .brand span {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    .brand-text span {
       font-size: 0.65rem;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-top: -4px;
+      color: var(--gold);
+      font-weight: 600;
     }
 
-    .cart-btn {
-      background: var(--primary);
+    nav.desktop-nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav.desktop-nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav.desktop-nav a:hover {
+      color: var(--gold);
+    }
+
+    .cart-trigger {
+      background: var(--dark);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
+      gap: 10px;
+      transition: background 0.2s, transform 0.2s;
     }
 
-    .cart-btn:hover {
-      background: #1d241e;
+    .cart-trigger:hover {
+      background: var(--gold);
+      transform: translateY(-1px);
     }
 
-    .cart-count {
-      background: var(--accent);
+    .cart-badge {
+      background: var(--gold);
       color: #fff;
-      padding: 2px 8px;
+      min-width: 22px;
+      height: 22px;
       border-radius: 999px;
-      font-size: 0.75rem;
-    }
-
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 48px 24px 64px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
+      display: inline-flex;
       align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
+      justify-content: center;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+    }
+
+    /* Tam Ekran Hero (Kapak) */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--dark);
+      background-image: linear-gradient(90deg, rgba(19, 25, 20, 0.84) 0%, rgba(19, 25, 20, 0.48) 52%, rgba(19, 25, 20, 0.22) 100%), url('gorsel/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 80px 24px;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      font-weight: 600;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4vw, 3.4rem);
-      line-height: 1.15;
-      color: var(--primary);
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 1.06;
+      font-weight: 600;
       margin-bottom: 20px;
     }
 
     .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 520px;
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 34px;
+      font-weight: 300;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .btn-primary, .btn-outline {
-      padding: 13px 26px;
-      border-radius: 8px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s;
     }
 
-    .btn-primary {
-      background: var(--primary);
+    .btn-gold {
+      background: var(--gold);
       color: #fff;
-      border: 1px solid var(--primary);
+      border: 1px solid var(--gold);
     }
 
-    .btn-primary:hover {
-      background: #1b221c;
+    .btn-gold:hover {
+      background: #9a7846;
+      border-color: #9a7846;
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px);
     }
 
-    .btn-outline:hover {
-      background: rgba(44, 53, 45, 0.06);
+    .btn-ghost:hover {
+      background: #fff;
+      color: var(--dark);
     }
 
-    .hero-image-wrap {
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(31, 34, 30, 0.12);
+    /* Özellikler Şeridi */
+    .features-bar {
       background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      max-height: 480px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .products-section {
-      max-width: 1200px;
+    .features-grid {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
-
-    .section-header {
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
       text-align: center;
-      margin-bottom: 32px;
     }
 
-    .section-header h2 {
-      font-size: 2rem;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .feature-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 4px;
     }
 
-    .section-header p {
+    .feature-item span {
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
+    /* Bölüm Başlıkları */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head span {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      color: var(--dark);
+      margin: 8px 0 12px;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Kategori Filtreleri */
     .filters {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 36px;
+      margin-bottom: 42px;
     }
 
     .filter-btn {
-      background: var(--surface);
+      background: transparent;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 18px;
+      color: var(--dark);
+      padding: 10px 22px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
+      background: var(--dark);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--dark);
     }
 
-    .grid {
+    /* Ürün Kartları */
+    .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(31, 34, 30, 0.08);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(29, 38, 30, 0.09);
     }
 
-    .card img {
+    .card-img-wrap {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      background: #efe9de;
+      cursor: pointer;
+    }
+
+    .card-img-wrap img {
       width: 100%;
-      height: 290px;
+      height: 100%;
       object-fit: cover;
-      background: #efeae0;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(29, 38, 30, 0.88);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 3px;
     }
 
     .card-body {
-      padding: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
 
-    .card-cat {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
       font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      color: var(--primary);
+      color: var(--dark);
       margin-bottom: 6px;
+      line-height: 1.2;
     }
 
-    .card p {
-      font-size: 0.88rem;
+    .card-desc {
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-grow: 1;
     }
 
     .variant-select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
+      border-radius: 4px;
       background: #faf8f4;
-      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+      cursor: pointer;
     }
 
-    .card-footer {
+    .card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 10px;
+      padding-top: 14px;
       border-top: 1px solid #f0ebe2;
     }
 
     .price {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--dark);
     }
 
     .add-btn {
-      background: var(--primary);
+      background: var(--dark);
       color: #fff;
       border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.82rem;
       font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: background 0.2s;
     }
 
     .add-btn:hover {
-      background: var(--accent);
+      background: var(--gold);
     }
 
-    /* Sepet Drawer */
-    .drawer-overlay {
+    /* Hikaye Bölümü */
+    .story-section {
+      background: var(--dark);
+      color: #f3efe6;
+      padding: 90px 24px;
+    }
+
+    .story-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story-img {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-text span {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .story-text h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin: 10px 0 20px;
+      color: #fff;
+    }
+
+    .story-text p {
+      color: rgba(243, 239, 230, 0.82);
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    /* Sepet Çekmecesi */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(15, 20, 16, 0.55);
+      backdrop-filter: blur(2px);
       display: none;
       z-index: 200;
     }
 
-    .drawer-overlay.open {
+    .overlay.open {
       display: block;
     }
 
     .drawer {
       position: fixed;
       top: 0;
-      right: -400px;
+      right: -420px;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       height: 100%;
       background: var(--surface);
       z-index: 201;
       display: flex;
       flex-direction: column;
-      transition: right 0.3s ease;
-      box-shadow: -8px 0 30px rgba(0,0,0,0.12);
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
     }
 
     .drawer.open {
       right: 0;
     }
 
-    .drawer-header {
-      padding: 20px;
+    .drawer-head {
+      padding: 22px 24px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
+    .drawer-head h3 {
+      font-size: 1.55rem;
+      color: var(--dark);
+    }
+
     .close-btn {
       background: none;
       border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
+      font-size: 1.7rem;
       color: var(--muted);
+      cursor: pointer;
     }
 
-    .drawer-items {
+    .drawer-body {
       flex-grow: 1;
       overflow-y: auto;
-      padding: 18px 20px;
+      padding: 20px 24px;
     }
 
     .cart-item {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
       border-bottom: 1px solid #f0ebe2;
-      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
     }
 
     .cart-item-title {
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      color: var(--dark);
     }
 
-    .cart-item-sub {
-      font-size: 0.8rem;
+    .cart-item-meta {
+      font-size: 0.78rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .qty-controls {
+    .qty-box {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .qty-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
+      width: 26px;
+      height: 26px;
       border: 1px solid var(--border);
       background: #faf8f4;
+      border-radius: 4px;
       cursor: pointer;
       font-weight: 700;
+      color: var(--dark);
     }
 
-    .drawer-footer {
-      padding: 20px;
+    .drawer-foot {
+      padding: 22px 24px;
       border-top: 1px solid var(--border);
       background: #faf8f4;
     }
@@ -428,66 +641,228 @@
     .total-row {
       display: flex;
       justify-content: space-between;
-      font-size: 1.1rem;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--primary);
+      color: var(--dark);
     }
 
-    .whatsapp-btn {
+    .wa-order-btn {
       width: 100%;
       background: #25D366;
       color: #fff;
       border: none;
-      padding: 13px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 0.92rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
+      transition: background 0.2s;
     }
 
-    .whatsapp-btn:hover {
+    .wa-order-btn:hover {
       background: #1ebe5d;
     }
 
+    /* Footer */
     footer {
-      background: var(--primary);
-      color: #e6e2d8;
-      text-align: center;
-      padding: 36px 24px;
-      font-size: 0.9rem;
+      background: #151c16;
+      color: #d9d3c7;
+      padding: 64px 24px 28px;
     }
 
-    footer a {
-      color: var(--accent);
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-box img {
+      height: 54px;
+      background: #f6f2ea;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    footer h4 {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    footer p, footer a {
+      font-size: 0.88rem;
+      color: rgba(217, 211, 199, 0.78);
       text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
     }
 
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 32px 20px 44px;
-        gap: 28px;
+    footer a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(217, 211, 199, 0.55);
+    }
+
+    @media (max-width: 900px) {
+      nav.desktop-nav {
+        display: none;
       }
-      .hero-image-wrap img {
-        max-height: 360px;
+      .story-wrap {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        min-height: 68vh;
+        padding: 64px 20px;
+        background-position: 65% center;
       }
     }
   </style>
 </head>
 <body>
 
+  <div class="topbar">
+    <strong>Edincik & Bandırma</strong>'dan Türkiye'nin her yerine doğal ve katkısız kargo • 1.500 TL üzeri ücretsiz teslimat
+  </div>
+
   <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        KÖK
-        <span>Zeytin & Zeytinyağı</span>
+    <div class="nav-wrap">
+      <a href="#" class="brand-link">
+        <img src="gorsel/logo.png" alt="KÖK Logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>KÖK</strong>
+          <span>Zeytin & Zeytinyağı</span>
+        </div>
       </a>
-      <button class="cart-btn" onclick="toggleCart()">
+
+      <nav class="desktop-nav">
+        <a href="#koleksiyon">Ürünler</a>
+        <a href="#hikayemiz">Hikâyemiz</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <button class="cart-trigger" onclick="toggleCart()">
+        Sepetim <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Edincik Mirası • 2026 Yeni Hasat</span>
+        <h1>Topraktan Sofraya Saf Bir Gelenek</h1>
+        <p>Asırlık Edincik zeytin ağaçlarından elle hasat edilen zeytinler, soğuk sıkım natürel sızma zeytinyağları, el yapımı sabunlar ve özel hediye setleri.</p>
+        <div class="hero-btns">
+          <a href="#koleksiyon" class="btn btn-gold">Koleksiyonu Keşfet</a>
+          <a href="#hikayemiz" class="btn btn-ghost">Hikâyemiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="features-bar">
+    <div class="features-grid">
+      <div class="feature-item">
+        <strong>Soğuk Sıkım</strong>
+        <span>27°C altında besin değeri korunmuş üretim</span>
+      </div>
+      <div class="feature-item">
+        <strong>Doğal Fermente</strong>
+        <span>Kostiksiz, katkı maddesiz geleneksel yöntem</span>
+      </div>
+      <div class="feature-item">
+        <strong>Edincik Menşei</strong>
+        <span>Bandırma'nın asırlık zeytin bahçelerinden</span>
+      </div>
+      <div class="feature-item">
+        <strong>Hızlı WhatsApp Sipariş</strong>
+        <span>Sepetinizi oluşturun, tek tıkla onaylayın</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="koleksiyon">
+    <div class="section-head">
+      <span>Doğal Seçki</span>
+      <h2>KÖK Ürün Koleksiyonu</h2>
+      <p>Kategorilere göre filtreleyebilir, gramaj veya ambalaj seçerek sepetinize ekleyebilirsiniz.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('Tümü', this)">Tümü</button>
+      <button class="filter-btn" onclick="filterProducts('Zeytinyağı', this)">Zeytinyağı</button>
+      <button class="filter-btn" onclick="filterProducts('Zeytin', this)">Zeytin</button>
+      <button class="filter-btn" onclick="filterProducts('Gurme', this)">Gurme & Sunum</button>
+      <button class="filter-btn" onclick="filterProducts('Bakım & Set', this)">Sabun & Hediye Seti</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="story-section" id="hikayemiz">
+    <div class="story-wrap">
+      <div class="story-img">
+        <img src="gorsel/hediye-seti.png" alt="KÖK Doğal Hediye Seti" />
+      </div>
+      <div class="story-text">
+        <span>Köklerimizden Gelen Kalite</span>
+        <h2>Her Damlasında Emek, Her Tanesinde Doğallık</h2>
+        <p>KÖK olarak Bandırma Edincik'in verimli topraklarında yetişen zeytinlerimizi acele etmeden, doğanın kendi ritminde olgunlaştırıyoruz. Kimyasal süreçlerden uzak, sadece zaman, kaya tuzu ve sabırla sofranıza ulaştırıyoruz.</p>
+        <p>İster günlük kahvaltı sofranız için ister sevdiklerinize anlamlı bir hediye olarak; her şişe ve kavanozumuzda aynı özeni hissedeceksiniz.</p>
+        <a href="#koleksiyon" class="btn btn-gold" style="margin-top:12px;">Alışverişe Başla</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3>Sepetim</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p style="color:#666960; font-size:0.9rem;">Sepetinizde henüz ürün bulunmuyor.</p>
+    </div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Genel Toplam</span>
+        <span id="cartTotal">0 TL</span>
+      </div>
+      <button class="wa-order-btn" onclick="sendWhatsApp()">
+        WhatsApp ile Siparişi Tamamla
+      </button>
+    </div>
+  </aside>
+
+  <footer id="iletisim">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-box">
+          <img src=click="toggleCart()">
         Sepetim <span class="cart-count" id="cartCount">0</span>
       </button>
     </div>
